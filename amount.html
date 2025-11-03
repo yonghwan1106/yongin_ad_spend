@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>용인시 언론사별 광고홍보비 집계 (금액순)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .nav-buttons a {
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-buttons a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .nav-buttons a:not(.active) {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .nav-buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card p {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1em;
+            letter-spacing: 0.5px;
+        }
+
+        th:first-child {
+            text-align: center;
+            width: 80px;
+        }
+
+        th:nth-child(3) {
+            text-align: right;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #dee2e6;
+            transition: all 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        tbody tr.top-10 {
+            background: #fff3cd;
+        }
+
+        tbody tr.top-10:hover {
+            background: #ffe69c;
+        }
+
+        td {
+            padding: 16px 18px;
+        }
+
+        td:first-child {
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        td:nth-child(3) {
+            text-align: right;
+            font-weight: 600;
+            color: #2a5298;
+        }
+
+        td:nth-child(4) {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .top-rank {
+            display: inline-block;
+            background: #ffd700;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: #2a5298;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 용인시 언론사별 광고홍보비 집계</h1>
+            <p>2022년 1월 ~ 2025년 8월 (3년 8개월)</p>
+        </header>
+
+        <div class="nav-buttons">
+            <a href="index.html">🏠 홈</a>
+            <a href="amount.html" class="active">💵 금액순</a>
+            <a href="alphabetical.html">🔤 가나다순</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>총 언론사 수</h3>
+                <p>265개</p>
+            </div>
+            <div class="stat-card">
+                <h3>총 광고홍보비</h3>
+                <p>11,855,741,817원</p>
+            </div>
+            <div class="stat-card">
+                <h3>평균 광고홍보비</h3>
+                <p>44,738,648원</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>순위</th>
+                        <th>언론사명</th>
+                        <th>광고홍보비 (원)</th>
+                        <th>비고</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr class="top-10">
+                        <td><span class="top-rank">1</span></td>
+                        <td>MBN</td>
+                        <td>360,272,727</td>
+                        <td>매일경제 6300만원 별도</td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">2</span></td>
+                        <td>OBS</td>
+                        <td>350,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">3</span></td>
+                        <td>YTN</td>
+                        <td>310,000,000</td>
+                        <td>ytn-fm, ytn-dmb 포함</td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">4</span></td>
+                        <td>경기일보</td>
+                        <td>289,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">5</span></td>
+                        <td>중부일보</td>
+                        <td>275,954,545</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">6</span></td>
+                        <td>경인일보</td>
+                        <td>270,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">7</span></td>
+                        <td>인천일보</td>
+                        <td>263,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">8</span></td>
+                        <td>SBS-TV(본사)</td>
+                        <td>262,860,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">9</span></td>
+                        <td>뉴시스</td>
+                        <td>248,681,818</td>
+                        <td></td>
+                    </tr>
+                    <tr class="top-10">
+                        <td><span class="top-rank">10</span></td>
+                        <td>연합뉴스TV</td>
+                        <td>245,000,000</td>
+                        <td>연합뉴스 2.15억원 별도</td>
+                    </tr>
+                    <tr class="">
+                        <td>11</td>
+                        <td>경기신문</td>
+                        <td>235,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>12</td>
+                        <td>용인신문</td>
+                        <td>229,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>13</td>
+                        <td>TV조선</td>
+                        <td>220,000,000</td>
+                        <td>조선일보 7500만원 별도</td>
+                    </tr>
+                    <tr class="">
+                        <td>14</td>
+                        <td>CBS</td>
+                        <td>220,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>15</td>
+                        <td>연합뉴스</td>
+                        <td>215,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>16</td>
+                        <td>에스케이브로드밴드기남방송</td>
+                        <td>215,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>17</td>
+                        <td>뉴스1</td>
+                        <td>204,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>18</td>
+                        <td>기호일보</td>
+                        <td>199,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>19</td>
+                        <td>용인시민신문</td>
+                        <td>195,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>20</td>
+                        <td>아시아투데이</td>
+                        <td>147,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>21</td>
+                        <td>뉴스핌</td>
+                        <td>139,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>22</td>
+                        <td>헤럴드경제</td>
+                        <td>129,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>23</td>
+                        <td>시민일보</td>
+                        <td>127,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>24</td>
+                        <td>국민일보</td>
+                        <td>125,000,000</td>
+                        <td>쿠키뉴스 1200만 별도</td>
+                    </tr>
+                    <tr class="">
+                        <td>25</td>
+                        <td>Y사이드저널</td>
+                        <td>112,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>26</td>
+                        <td>용인인터넷신문</td>
+                        <td>105,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>27</td>
+                        <td>서울경제</td>
+                        <td>100,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>28</td>
+                        <td>문화일보</td>
+                        <td>91,400,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>29</td>
+                        <td>국제뉴스</td>
+                        <td>90,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>30</td>
+                        <td>파이낸셜뉴스</td>
+                        <td>84,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>31</td>
+                        <td>신아일보</td>
+                        <td>81,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>32</td>
+                        <td>세계일보</td>
+                        <td>80,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>33</td>
+                        <td>뉴스웍스</td>
+                        <td>79,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>34</td>
+                        <td>iFM(경기)-R</td>
+                        <td>78,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>35</td>
+                        <td>도민일보</td>
+                        <td>77,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>36</td>
+                        <td>조선일보</td>
+                        <td>75,000,000</td>
+                        <td>조선닷컴, 조선비즈 포함</td>
+                    </tr>
+                    <tr class="">
+                        <td>37</td>
+                        <td>이뉴스투데이</td>
+                        <td>73,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>38</td>
+                        <td>경기e저널</td>
+                        <td>70,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>39</td>
+                        <td>한국일보</td>
+                        <td>69,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>40</td>
+                        <td>코리아헤럴드</td>
+                        <td>66,363,636</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>41</td>
+                        <td>용인뉴스</td>
+                        <td>66,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>42</td>
+                        <td>경향신문</td>
+                        <td>65,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>43</td>
+                        <td>서울신문</td>
+                        <td>65,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>44</td>
+                        <td>광교신문</td>
+                        <td>64,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>45</td>
+                        <td>오마이뉴스</td>
+                        <td>64,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>46</td>
+                        <td>매일일보</td>
+                        <td>63,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>47</td>
+                        <td>경인신문</td>
+                        <td>63,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>48</td>
+                        <td>매일경제</td>
+                        <td>63,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>49</td>
+                        <td>경인종합일보</td>
+                        <td>63,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>50</td>
+                        <td>동아일보</td>
+                        <td>62,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>51</td>
+                        <td>경기남부저널</td>
+                        <td>62,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>52</td>
+                        <td>경기시사투데이</td>
+                        <td>61,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>53</td>
+                        <td>일간투데이</td>
+                        <td>61,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>54</td>
+                        <td>뉴스경기</td>
+                        <td>60,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>55</td>
+                        <td>현대일보</td>
+                        <td>60,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>56</td>
+                        <td>내일신문</td>
+                        <td>60,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>57</td>
+                        <td>일간경기</td>
+                        <td>60,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>58</td>
+                        <td>한스경제</td>
+                        <td>57,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>59</td>
+                        <td>스포츠서울</td>
+                        <td>57,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>60</td>
+                        <td>한국경제</td>
+                        <td>55,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>61</td>
+                        <td>경기도민일보</td>
+                        <td>54,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>62</td>
+                        <td>경기매일</td>
+                        <td>53,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>63</td>
+                        <td>NSP통신</td>
+                        <td>53,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>64</td>
+                        <td>KPI뉴스</td>
+                        <td>53,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>65</td>
+                        <td>머니투데이</td>
+                        <td>52,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>66</td>
+                        <td>에너지경제</td>
+                        <td>51,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>67</td>
+                        <td>이데일리</td>
+                        <td>51,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>68</td>
+                        <td>아시아타임즈</td>
+                        <td>51,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>69</td>
+                        <td>서울일보</td>
+                        <td>50,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>70</td>
+                        <td>아시아경제</td>
+                        <td>50,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>71</td>
+                        <td>한겨레신문</td>
+                        <td>50,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>72</td>
+                        <td>동아닷컴</td>
+                        <td>50,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>73</td>
+                        <td>일요신문</td>
+                        <td>48,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>74</td>
+                        <td>브레이크뉴스</td>
+                        <td>48,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>75</td>
+                        <td>광교저널</td>
+                        <td>47,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>76</td>
+                        <td>전자신문</td>
+                        <td>46,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>77</td>
+                        <td>경기경제신문</td>
+                        <td>45,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>78</td>
+                        <td>일요서울</td>
+                        <td>45,400,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>79</td>
+                        <td>중앙일보</td>
+                        <td>45,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>80</td>
+                        <td>용인티비종합뉴스</td>
+                        <td>45,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>81</td>
+                        <td>경인매일</td>
+                        <td>45,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>82</td>
+                        <td>아시아일보</td>
+                        <td>44,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>83</td>
+                        <td>내외뉴스통신</td>
+                        <td>43,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>84</td>
+                        <td>대한투데이</td>
+                        <td>41,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>85</td>
+                        <td>중앙신문</td>
+                        <td>41,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>86</td>
+                        <td>데일리안</td>
+                        <td>40,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>87</td>
+                        <td>뉴스프리존</td>
+                        <td>40,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>88</td>
+                        <td>전국매일신문</td>
+                        <td>39,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>89</td>
+                        <td>아주경제</td>
+                        <td>39,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>90</td>
+                        <td>용인종합뉴스</td>
+                        <td>39,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>91</td>
+                        <td>수도권일보</td>
+                        <td>37,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>92</td>
+                        <td>중부시사신문</td>
+                        <td>36,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>93</td>
+                        <td>내외일보</td>
+                        <td>36,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>94</td>
+                        <td>브릿지경제</td>
+                        <td>36,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>95</td>
+                        <td>소비환경뉴스</td>
+                        <td>35,300,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>96</td>
+                        <td>머니S</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>97</td>
+                        <td>미디어이슈</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>98</td>
+                        <td>경인투데이</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>99</td>
+                        <td>경기인터넷신문</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>100</td>
+                        <td>경기타임스</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>101</td>
+                        <td>중부뉴스</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>102</td>
+                        <td>경기중앙신문</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>103</td>
+                        <td>투데이경제</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>104</td>
+                        <td>데일리와이</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>105</td>
+                        <td>경기etv뉴스</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>106</td>
+                        <td>경기in</td>
+                        <td>34,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>107</td>
+                        <td>더팩트</td>
+                        <td>33,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>108</td>
+                        <td>한성일보</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>109</td>
+                        <td>열린뉴스통신</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>110</td>
+                        <td>산경일보</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>111</td>
+                        <td>중도일보</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>112</td>
+                        <td>경도신문</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>113</td>
+                        <td>KNS뉴스통신</td>
+                        <td>32,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>114</td>
+                        <td>미디어모현</td>
+                        <td>31,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>115</td>
+                        <td>서울뉴스통신</td>
+                        <td>28,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>116</td>
+                        <td>서울매일</td>
+                        <td>28,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>117</td>
+                        <td>새한일보</td>
+                        <td>28,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>118</td>
+                        <td>세계뉴스통신</td>
+                        <td>28,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>119</td>
+                        <td>중앙뉴스타임스</td>
+                        <td>27,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>120</td>
+                        <td>아파트연합신문</td>
+                        <td>26,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>121</td>
+                        <td>수도일보</td>
+                        <td>26,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>122</td>
+                        <td>페이스월드</td>
+                        <td>25,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>123</td>
+                        <td>스카이데일리</td>
+                        <td>24,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>124</td>
+                        <td>국민문화신문</td>
+                        <td>24,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>125</td>
+                        <td>대한경제</td>
+                        <td>24,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>126</td>
+                        <td>경기뉴스타임</td>
+                        <td>22,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>127</td>
+                        <td>선경일보</td>
+                        <td>22,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>128</td>
+                        <td>FACEWORLD</td>
+                        <td>22,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>129</td>
+                        <td>더리포트</td>
+                        <td>21,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>130</td>
+                        <td>수원일보</td>
+                        <td>20,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>131</td>
+                        <td>디지털타임스</td>
+                        <td>20,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>132</td>
+                        <td>포토기호</td>
+                        <td>20,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>133</td>
+                        <td>동아방송</td>
+                        <td>20,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>134</td>
+                        <td>인팩트신문</td>
+                        <td>19,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>135</td>
+                        <td>뉴경기신문</td>
+                        <td>18,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>136</td>
+                        <td>전국도민일보</td>
+                        <td>18,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>137</td>
+                        <td>한국언론포털통신사</td>
+                        <td>17,409,091</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>138</td>
+                        <td>수원시민신문</td>
+                        <td>17,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>139</td>
+                        <td>환경IN뉴스</td>
+                        <td>17,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>140</td>
+                        <td>팍스경제TV</td>
+                        <td>16,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>141</td>
+                        <td>아이뉴스24</td>
+                        <td>16,150,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>142</td>
+                        <td>로컬경기</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>143</td>
+                        <td>아시아뉴스통신</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>144</td>
+                        <td>신한뉴스</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>145</td>
+                        <td>뉴스파노라마</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>146</td>
+                        <td>뉴스피크</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>147</td>
+                        <td>시대일보</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>148</td>
+                        <td>한자신문</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>149</td>
+                        <td>경기연합뉴스</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>150</td>
+                        <td>용인일보</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>151</td>
+                        <td>온나라타임즈</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>152</td>
+                        <td>경인투데이뉴스</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>153</td>
+                        <td>등잔일보</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>154</td>
+                        <td>미디어타임즈</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>155</td>
+                        <td>미디어투데이</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>156</td>
+                        <td>로컬세계</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>157</td>
+                        <td>한국노동교육신문</td>
+                        <td>16,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>158</td>
+                        <td>시사타임</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>159</td>
+                        <td>TBS(본사)-R</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>160</td>
+                        <td>수원화성신문</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>161</td>
+                        <td>월간중앙</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>162</td>
+                        <td>글로벌뉴스통신</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>163</td>
+                        <td>뉴스파이어</td>
+                        <td>15,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>164</td>
+                        <td>누리일보</td>
+                        <td>14,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>165</td>
+                        <td>천지일보</td>
+                        <td>14,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>166</td>
+                        <td>경기헤드라인</td>
+                        <td>14,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>167</td>
+                        <td>뉴데일리</td>
+                        <td>13,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>168</td>
+                        <td>로컬라이프</td>
+                        <td>13,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>169</td>
+                        <td>동방일보</td>
+                        <td>13,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>170</td>
+                        <td>이투데이</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>171</td>
+                        <td>골든타임즈</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>172</td>
+                        <td>시민PRESS</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>173</td>
+                        <td>스트레이트뉴스</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>174</td>
+                        <td>ysb미디어</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>175</td>
+                        <td>쿠키뉴스</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>176</td>
+                        <td>플러스인뉴스</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>177</td>
+                        <td>iFM(경인)-R</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>178</td>
+                        <td>비전21</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>179</td>
+                        <td>시사일보</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>180</td>
+                        <td>케이부동산뉴스</td>
+                        <td>12,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>181</td>
+                        <td>이코노텔링</td>
+                        <td>11,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>182</td>
+                        <td>지방자치TV</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>183</td>
+                        <td>채널A</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>184</td>
+                        <td>중앙선데이</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>185</td>
+                        <td>수도권지역신문</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>186</td>
+                        <td>국민투데이</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>187</td>
+                        <td>데일리엔</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>188</td>
+                        <td>용인프리데일리</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>189</td>
+                        <td>e-대한경제</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>190</td>
+                        <td>민원뉴스</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>191</td>
+                        <td>문화매일</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>192</td>
+                        <td>이시대의 신문고 시사일보</td>
+                        <td>10,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>193</td>
+                        <td>OBC더원방송</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>194</td>
+                        <td>와이뉴스</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>195</td>
+                        <td>인사이트코리아</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>196</td>
+                        <td>시사미래신문</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>197</td>
+                        <td>경기도의정회</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>198</td>
+                        <td>뉴스줌</td>
+                        <td>9,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>199</td>
+                        <td>데일리임팩트(딜사이트경제TV)</td>
+                        <td>8,909,091</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>200</td>
+                        <td>메트로신문</td>
+                        <td>8,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>201</td>
+                        <td>한국기자협회</td>
+                        <td>8,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>202</td>
+                        <td>이코노미조선</td>
+                        <td>8,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>203</td>
+                        <td>타임즈</td>
+                        <td>8,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>204</td>
+                        <td>경기인</td>
+                        <td>8,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>205</td>
+                        <td>와이비씨미디어그룹</td>
+                        <td>7,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>206</td>
+                        <td>대한언론</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>207</td>
+                        <td>세계타임즈</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>208</td>
+                        <td>경기광역신문</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>209</td>
+                        <td>뉴스in경기</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>210</td>
+                        <td>경기문화신문</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>211</td>
+                        <td>매일타임즈</td>
+                        <td>7,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>212</td>
+                        <td>데일리넷</td>
+                        <td>6,863,636</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>213</td>
+                        <td>지이코노미</td>
+                        <td>6,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>214</td>
+                        <td>잡포스트</td>
+                        <td>6,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>215</td>
+                        <td>엔디엔뉴스</td>
+                        <td>6,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>216</td>
+                        <td>미래한국</td>
+                        <td>6,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>217</td>
+                        <td>월간헌정</td>
+                        <td>5,900,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>218</td>
+                        <td>프레시안</td>
+                        <td>5,318,182</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>219</td>
+                        <td>중앙이코노미뉴스</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>220</td>
+                        <td>포토경기</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>221</td>
+                        <td>FashionN</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>222</td>
+                        <td>미디어와이</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>223</td>
+                        <td>SR타임스</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>224</td>
+                        <td>어린이동아</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>225</td>
+                        <td>파워코리아</td>
+                        <td>5,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>226</td>
+                        <td>퍼스트신문</td>
+                        <td>4,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>227</td>
+                        <td>DBS동아방송</td>
+                        <td>4,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>228</td>
+                        <td>노컷뉴스</td>
+                        <td>4,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>229</td>
+                        <td>한국시사일보</td>
+                        <td>4,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>230</td>
+                        <td>오늘경제</td>
+                        <td>4,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>231</td>
+                        <td>한방통신사</td>
+                        <td>4,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>232</td>
+                        <td>한국영상기자협회</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>233</td>
+                        <td>M이코노미NEWS</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>234</td>
+                        <td>스포츠동아</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>235</td>
+                        <td>세계환경신문</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>236</td>
+                        <td>대한전문건설신문</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>237</td>
+                        <td>독서신문</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>238</td>
+                        <td>극동방송-R</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>239</td>
+                        <td>인천경기기자협회</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>240</td>
+                        <td>시사저널</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>241</td>
+                        <td>케이엠뉴스</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>242</td>
+                        <td>시사통신</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>243</td>
+                        <td>뉴스100</td>
+                        <td>3,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>244</td>
+                        <td>탑골프</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>245</td>
+                        <td>한국사진기자협회 경기지회</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>246</td>
+                        <td>SBC뉴스</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>247</td>
+                        <td>투데이경인</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>248</td>
+                        <td>ESG경제</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>249</td>
+                        <td>에듀동아</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>250</td>
+                        <td>지방정부 티비유(TVU-The Voice of us)</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>251</td>
+                        <td>대한청소년뉴스</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>252</td>
+                        <td>컨슈머포스트</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>253</td>
+                        <td>뉴스로드</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>254</td>
+                        <td>스마트에프엔</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>255</td>
+                        <td>글로벌이코노믹</td>
+                        <td>2,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>256</td>
+                        <td>순국</td>
+                        <td>1,550,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>257</td>
+                        <td>필드뉴스</td>
+                        <td>1,500,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>258</td>
+                        <td>경인시민일보</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>259</td>
+                        <td>e-장애인신문</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>260</td>
+                        <td>엑설런스코리아</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>261</td>
+                        <td>뉴그린저널</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>262</td>
+                        <td>인터넷인권뉴스</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>263</td>
+                        <td>장애인문화복지신문</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>264</td>
+                        <td>CNB뉴스</td>
+                        <td>1,000,000</td>
+                        <td></td>
+                    </tr>
+                    <tr class="">
+                        <td>265</td>
+                        <td>비욘드포스트</td>
+                        <td>909,091</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p><strong>시민단체 용인블루</strong></p>
+            <p>📞 010-7939-3123 | 📧 <a href="mailto:sanoramyun8@gmail.com">sanoramyun8@gmail.com</a></p>
+            <p style="margin-top: 15px; opacity: 0.8;">정보공개청구를 통해 확인한 자료입니다</p>
+        </footer>
+    </div>
+</body>
+</html>
